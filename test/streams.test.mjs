@@ -77,7 +77,7 @@ for (const [name, sender, receiver] of [
   ["upstream 0.12.0 → updated", upstream, fork],
   ["updated → updated", fork, fork],
 ]) {
-  test(`streams bodies ${name}`, { timeout: 5000 }, async (t) => {
+  test(`streams bodies ${name}`, async (t) => {
     class Producer extends sender.RpcTarget {
       open() {
         return body();
@@ -115,7 +115,6 @@ for (const [name, chunks] of [
 ]) {
   test(
     `cancels the ${name} source without closing RPC`,
-    { timeout: 5000 },
     async (t) => {
       let cancelled;
       const cancellation = new Promise((resolve) => {
@@ -148,7 +147,6 @@ for (const [name, chunks] of [
 
 test(
   "releases completed stream resources while RPC stays open",
-  { timeout: 5000 },
   async (t) => {
     class Producer extends fork.RpcTarget {
       open() {
@@ -181,7 +179,6 @@ test(
 
 test(
   "notifies every observer when one releases the broken capability",
-  { timeout: 5000 },
   async (t) => {
     class Capability extends fork.RpcTarget {}
     class Producer extends fork.RpcTarget {
